@@ -2,7 +2,7 @@
 
 Multi-tenant HRMS for SMB organisations. Release 1 covers identity, organisation structure, employees, attendance and leave, internal ticketing, and notifications.
 
-**Current status:** scaffold only. The backend is a .NET 10 Web API with health endpoints. The frontend is the Vite React starter. Domain modules, auth, database, Docker, and CI are not implemented yet.
+**Current status:** Phase 0 in progress. P0-01 is done. The backend has module folders, `AppDbContext`, snake_case EF naming, and an empty `InitialCreate` migration. Auth, tenant filter, Docker, and CI are not implemented yet. The frontend is still the Vite React starter.
 
 **Build plan:** [docs/HRMS_PRODUCTION_MASTER_PLAN.md](docs/HRMS_PRODUCTION_MASTER_PLAN.md) is the source of truth. Older roadmaps live in [docs/history/](docs/history/).
 
@@ -54,10 +54,10 @@ Tenant isolation is enforced on the server. The client never supplies a trusted 
 HRMS-SaaS-Product/
 ├── DESIGN.md                      Visual design system
 ├── hrms-frontend/                 React / Vite app (starter today)
-├── HrmsBackend/                   ASP.NET Core solution (scaffold today)
-│   ├── src/Api/                   Host
-│   ├── src/Modules/               Empty module folders
-│   └── src/Shared/                Empty shared folders
+├── HrmsBackend/                   ASP.NET Core solution
+│   ├── src/Api/                   Host, `AppDbContext` registration, migrations
+│   ├── src/Modules/               Identity, Organization, Employee, Attendance, Ticketing, Payroll
+│   └── src/Shared/                Contracts and infrastructure
 ├── docs/
 │   ├── HRMS_PRODUCTION_MASTER_PLAN.md
 │   ├── AGENT_INSTRUCTIONS.md
@@ -116,6 +116,7 @@ When the test projects exist:
 
 - Node.js 20+
 - .NET 10 SDK
+- PostgreSQL 16+ (needed once you apply migrations; the API currently starts without querying it)
 
 ### Frontend
 
@@ -137,7 +138,9 @@ dotnet run
 
 The API listens on `http://localhost:8080`. Swagger is at `/swagger`.
 
-Docker Compose, PostgreSQL, and the Spring Boot service are Phase 0 work. Do not expect them until that phase is done.
+Development connection string lives in `HrmsBackend/src/Api/appsettings.Development.json`. Match it to your local Postgres user, or override `ConnectionStrings__Hrms`.
+
+Docker Compose and the Spring Boot service are still Phase 0 work. Do not expect them until that phase is done.
 
 ## Branching
 
