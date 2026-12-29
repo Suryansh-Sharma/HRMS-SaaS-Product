@@ -1,5 +1,24 @@
 # Personal career notes. Not part of the product repo.
 docs/history/personal/
 
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
 # Local IDE
 .idea/
+.vs/
+*.user
+*.suo
+
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+[Bb]in/
+[Oo]bj/
+
+# Logs
+*.log
+npm-debug.log*
