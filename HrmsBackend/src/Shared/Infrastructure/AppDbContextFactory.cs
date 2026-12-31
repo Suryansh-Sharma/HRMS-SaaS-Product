@@ -24,7 +24,7 @@ public sealed class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbConte
             .UseSnakeCaseNamingConvention()
             .Options;
 
-        return new AppDbContext(options);
+        return new AppDbContext(options, new DesignTimeCurrentUser());
     }
 
     private static string FindApiProjectPath()

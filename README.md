@@ -6,6 +6,8 @@ Multi-tenant HRMS for SMB organisations. Release 1 covers identity, organisation
 
 **Build plan:** [docs/HRMS_PRODUCTION_MASTER_PLAN.md](docs/HRMS_PRODUCTION_MASTER_PLAN.md) is the source of truth. Older roadmaps live in [docs/history/](docs/history/).
 
+**New chat / new PC:** start with [docs/HANDOFF.md](docs/HANDOFF.md).
+
 **Design:** [DESIGN.md](DESIGN.md) is the visual source of truth. Read it before any UI work.
 
 ## Goal

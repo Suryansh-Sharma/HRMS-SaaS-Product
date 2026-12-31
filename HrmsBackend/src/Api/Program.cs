@@ -1,4 +1,5 @@
 using Hrms.Api;
+using Hrms.Shared.Contracts;
 using Hrms.Shared.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,6 +15,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention());
 
 builder.Services.AddHrmsModules();
+
+builder.Services.AddScoped<ICurrentUser, DevCurrentUser>();
 
 var app = builder.Build();
 
