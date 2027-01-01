@@ -1416,8 +1416,8 @@ Do not claim payroll, AI, or Kubernetes until they exist.
 ## 22. Progress tracker
 
 ### Phase 0
-- [ ] P0-01 Repo hygiene
-- [ ] P0-02 Backend solution shape
+- [x] P0-01 Repo hygiene
+- [x] P0-02 Backend solution shape
 - [ ] P0-03 Tenant filter and current user
 - [ ] P0-04 API envelope, errors, logging, health
 - [ ] P0-05 Frontend foundation
